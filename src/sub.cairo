@@ -25,7 +25,7 @@ fn subtract(a: felt252, b: felt252) -> felt252 {
 /// # Panics
 /// This function will panic if b > a (underflow)
 fn subtract_u256(a: u256, b: u256) -> u256 {
-    assert(a >= b, 'Subtraction underflow: b cannot be greater than a');
+    assert(a >= b, 'Underflow');
     a - b
 }
 
@@ -40,10 +40,7 @@ fn subtract_u256(a: u256, b: u256) -> u256 {
 fn subtract_multiple(mut start: felt252, values: Span<felt252>) -> felt252 {
     let mut i: usize = 0;
     let len = values.len();
-    loop {
-        if i >= len {
-            break;
-        }
+    while i < len {
         start = start - *values.at(i);
         i += 1;
     };
